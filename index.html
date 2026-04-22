@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>10 Preguntas — Sistema Integral de Marketing</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Playfair+Display:ital,wght@0,700;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --black: #070604;
+    --gold: #c9a84c;
+    --gold-light: #e8c97a;
+    --ember: #e04a1f;
+    --cream: #f5eed8;
+    --smoke: #8a8070;
+    --muted: #5a5245;
+    --green: #2ec27e;
+  }
+  html { scroll-behavior: smooth; }
+  body { background: var(--black); color: var(--cream); font-family: 'DM Sans', sans-serif; overflow-x: hidden; }
+
+  @keyframes fadeUp { from { opacity:0; transform: translateY(28px); } to { opacity:1; transform: translateY(0); } }
+  @keyframes drift  { to { transform: translate(25px,18px) scale(1.04); } }
+  @keyframes growLine { from { height:0; opacity:0; } to { height:48px; opacity:1; } }
+  @keyframes pulseRing { 0%,100% { transform: scale(1); opacity:.6; } 50% { transform: scale(1.08); opacity:1; } }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; text-align: center;
+    padding: 80px 24px; position: relative;
+    background: radial-gradient(ellipse 90% 65% at 50% -5%, #241200 0%, var(--black) 68%);
+    overflow: hidden;
+  }
+  .orb { position: absolute; border-radius: 50%; filter: blur(90px); pointer-events: none; animation: drift 9s ease-in-out infinite alternate; }
+  .orb-1 { width: 600px; height: 600px; background: rgba(201,168,76,0.06); top: -200px; left: -200px; }
+  .orb-2 { width: 450px; height: 450px; background: rgba(224,74,31,0.06); bottom: -100px; right: -150px; animation-delay:-4s; }
+
+  .badge { display: inline-block; border: 1px solid rgba(201,168,76,0.35); color: var(--gold); font-size: 10.5px; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase; padding: 8px 22px; margin-bottom: 44px; animation: fadeUp 0.8s ease both; }
+
+  .hero-title { font-family: 'Bebas Neue', sans-serif; font-size: clamp(50px, 8.5vw, 108px); line-height: 0.91; max-width: 920px; margin-bottom: 30px; animation: fadeUp 0.9s 0.12s ease both; position: relative; z-index: 1; }
+  .hero-title .gold { background: linear-gradient(135deg, var(--gold-light), var(--ember)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+
+  .hero-sub { font-family: 'Playfair Display', serif; font-style: italic; font-size: clamp(16px, 2.2vw, 22px); color: var(--smoke); max-width: 580px; line-height: 1.65; margin-bottom: 48px; animation: fadeUp 1s 0.28s ease both; }
+  .hero-sub em { color: var(--cream); font-style: normal; font-weight: 700; }
+
+  /* Hero mirror SVG */
+  .hero-visual { width: min(380px, 90vw); margin-top: 10px; animation: fadeUp 1s 0.4s ease both; position: relative; z-index: 1; }
+
+  .scroll-hint { display: flex; flex-direction: column; align-items: center; gap: 8px; margin-top: 48px; animation: fadeUp 1s 0.6s ease both; color: var(--muted); font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; }
+  .scroll-hint .line { width: 1px; height: 48px; background: linear-gradient(180deg, var(--gold), transparent); animation: growLine 1.5s 1.4s ease both; }
+
+  /* ── INTRO ── */
+  .intro { max-width: 640px; margin: 0 auto; padding: 100px 24px 80px; text-align: center; }
+  .intro-big { font-family: 'Playfair Display', serif; font-size: clamp(22px, 3vw, 36px); color: var(--cream); font-weight: 700; margin-bottom: 24px; line-height: 1.2; }
+  .intro-big .ember { color: var(--ember); }
+  .intro p { font-size: clamp(16px, 1.9vw, 19px); line-height: 1.8; color: #9a8f7e; margin-bottom: 16px; }
+  .intro p strong { color: var(--cream); }
+
+  /* ── DIVIDER ── */
+  .divider { display: flex; align-items: center; gap: 20px; padding: 0 24px; max-width: 860px; margin: 0 auto; }
+  .divider-line { flex:1; height:1px; background: linear-gradient(90deg,transparent,rgba(201,168,76,0.25),transparent); }
+  .divider-dot { width:5px; height:5px; border-radius:50%; background: var(--gold); }
+
+  /* ── QUESTIONS SECTION ── */
+  .questions-section { max-width: 860px; margin: 0 auto; padding: 80px 24px; }
+
+  .section-label { text-align: center; font-size: 10px; letter-spacing: 0.25em; text-transform: uppercase; color: var(--gold); font-weight: 500; margin-bottom: 56px; }
+
+  /* Individual question card */
+  .q-card {
+    display: grid;
+    grid-template-columns: 80px 1fr;
+    gap: 0;
+    margin-bottom: 2px;
+    opacity: 0; transform: translateY(32px);
+    transition: opacity 0.65s ease, transform 0.65s ease;
+    border: 1px solid rgba(201,168,76,0.08);
+    background: linear-gradient(135deg, #100a04, #0b0700);
+    position: relative;
+    overflow: hidden;
+  }
+  .q-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0; height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(201,168,76,0.15), transparent);
+  }
+  .q-card.visible { opacity:1; transform: translateY(0); }
+
+  /* Staggered delays */
+  .q-card:nth-child(1)  { transition-delay: 0.00s; }
+  .q-card:nth-child(2)  { transition-delay: 0.06s; }
+  .q-card:nth-child(3)  { transition-delay: 0.12s; }
+  .q-card:nth-child(4)  { transition-delay: 0.18s; }
+  .q-card:nth-child(5)  { transition-delay: 0.24s; }
+  .q-card:nth-child(6)  { transition-delay: 0.30s; }
+  .q-card:nth-child(7)  { transition-delay: 0.36s; }
+  .q-card:nth-child(8)  { transition-delay: 0.42s; }
+  .q-card:nth-child(9)  { transition-delay: 0.48s; }
+  .q-card:nth-child(10) { transition-delay: 0.54s; }
+
+  /* Last card: special gold border */
+  .q-card.last-q { border: 1px solid rgba(201,168,76,0.25); background: linear-gradient(135deg, #1a1000, #100a04); }
+  .q-card.last-q .q-num { background: linear-gradient(180deg, rgba(201,168,76,0.15), rgba(201,168,76,0.06)); border-right-color: rgba(201,168,76,0.25); }
+  .q-card.last-q .q-num-text { color: var(--gold-light); }
+
+  .q-num {
+    background: rgba(201,168,76,0.04);
+    border-right: 1px solid rgba(201,168,76,0.1);
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    padding: 28px 16px;
+    position: relative;
+  }
+  .q-num-text {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 38px; line-height: 1;
+    color: rgba(201,168,76,0.35);
+    letter-spacing: 0.02em;
+  }
+  .q-num-icon { font-size: 16px; margin-top: 6px; }
+
+  .q-body { padding: 28px 32px; }
+  .q-question {
+    font-size: clamp(15px, 1.7vw, 17px);
+    color: var(--cream); font-weight: 500;
+    line-height: 1.55; margin-bottom: 14px;
+  }
+  .q-card.last-q .q-question { font-family: 'Playfair Display', serif; font-size: clamp(17px, 2vw, 20px); font-style: italic; }
+
+  .q-insight {
+    display: flex; align-items: flex-start; gap: 10px;
+    background: rgba(224,74,31,0.05);
+    border-left: 2px solid rgba(224,74,31,0.4);
+    padding: 12px 16px;
+    font-size: 13px; line-height: 1.65;
+    color: #7a6a5a;
+  }
+  .q-insight::before { content: '→'; color: var(--ember); font-weight: 600; flex-shrink: 0; margin-top: 1px; }
+  .q-card.last-q .q-insight { border-left-color: var(--gold); background: rgba(201,168,76,0.05); }
+  .q-card.last-q .q-insight::before { color: var(--gold); }
+
+  /* Stat highlight inside some cards */
+  .q-stat {
+    display: inline-block;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 28px; color: var(--ember);
+    background: rgba(224,74,31,0.08);
+    border: 1px solid rgba(224,74,31,0.2);
+    padding: 2px 10px; margin: 8px 0;
+    line-height: 1.3;
+  }
+
+  /* ── COUNTER BAR ── */
+  .counter-bar {
+    max-width: 860px; margin: 40px auto 0;
+    padding: 0 24px;
+    opacity: 0; transform: translateY(20px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .counter-bar.visible { opacity:1; transform: translateY(0); }
+  .counter-inner {
+    background: linear-gradient(135deg, #130c04, #0b0700);
+    border: 1px solid rgba(201,168,76,0.15);
+    padding: 32px 40px;
+    display: flex; align-items: center; gap: 32px;
+  }
+  .counter-visual { flex-shrink: 0; }
+  .counter-text { flex: 1; }
+  .counter-text .ct-label { font-size: 9.5px; letter-spacing: .2em; text-transform: uppercase; color: var(--smoke); margin-bottom: 8px; font-weight: 500; }
+  .counter-text .ct-main { font-family: 'Playfair Display', serif; font-style: italic; font-size: clamp(15px, 1.8vw, 18px); color: var(--cream); line-height: 1.6; }
+  .counter-text .ct-main em { font-style: normal; color: var(--ember); font-weight: 600; }
+
+  /* ── CIERRE ── */
+  .close-section { padding: 120px 24px; text-align: center; background: linear-gradient(180deg, var(--black), #0e0800, var(--black)); }
+  .close-line { width:1px; height:70px; background:linear-gradient(180deg,transparent,var(--gold)); margin:0 auto 60px; }
+  .close-eyebrow { font-size:10.5px; letter-spacing:.22em; text-transform:uppercase; color:var(--gold); margin-bottom:36px; font-weight:500; }
+  .close-h { font-family:'Bebas Neue',sans-serif; font-size:clamp(44px,7vw,92px); line-height:0.94; max-width:820px; margin:0 auto 48px; }
+  .close-h .ember { color:var(--ember); }
+
+  .close-diagnosis {
+    max-width: 680px; margin: 0 auto 48px;
+    background: linear-gradient(135deg, #130c04, #0b0700);
+    border: 1px solid rgba(201,168,76,0.15);
+    padding: 36px 44px;
+    text-align: left;
+  }
+  .cd-row { display: flex; align-items: center; gap: 24px; margin-bottom: 20px; }
+  .cd-row:last-child { margin-bottom: 0; }
+  .cd-num { font-family: 'Bebas Neue', sans-serif; font-size: 48px; line-height: 1; color: var(--ember); flex-shrink: 0; width: 56px; }
+  .cd-num.ok { color: var(--green); }
+  .cd-text { font-size: 14px; line-height: 1.7; color: #8a8070; }
+  .cd-text strong { color: var(--cream); }
+  .cd-divider { height: 1px; background: rgba(201,168,76,0.08); margin: 4px 0; }
+
+  .close-body { max-width: 580px; margin: 0 auto 0; font-size: clamp(16px,1.8vw,19px); line-height: 1.85; color: #8a8070; }
+  .close-body strong { color: var(--cream); }
+  .close-body p { margin-bottom: 20px; }
+
+  .impact-quote { font-family:'Playfair Display',serif; font-size:clamp(22px,3.2vw,40px); font-style:italic; color:var(--gold-light); max-width:680px; margin:40px auto 48px; line-height:1.4; }
+  .impact-quote em { font-style:normal; color:var(--ember); }
+
+  .final-line { font-family:'Playfair Display',serif; font-size:clamp(18px,2.4vw,28px); color:var(--cream); max-width:620px; margin:0 auto; line-height:1.6; }
+  .final-line span { color:var(--gold); }
+
+  /* ── FOOTER ── */
+  footer { padding:48px 24px; text-align:center; border-top:1px solid rgba(201,168,76,0.08); }
+  footer p { font-size:11px; color:var(--muted); letter-spacing:.12em; text-transform:uppercase; }
+
+  @media (max-width: 620px) {
+    .q-card { grid-template-columns: 56px 1fr; }
+    .q-num-text { font-size: 28px; }
+    .q-body { padding: 22px 20px; }
+    .counter-inner { flex-direction: column; text-align: center; }
+    .close-diagnosis { padding: 28px 24px; }
+    .cd-row { flex-direction: column; align-items: flex-start; gap: 8px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+
+  <div class="badge">Para empresarios que ya invierten en publicidad</div>
+
+  <h1 class="hero-title">
+    Tu empresa esta construida para <span class="gold">escalar</span> o para <span class="gold">sobrevivir?</span>
+  </h1>
+
+  <p class="hero-sub">
+    <em>10 preguntas</em> que todo empresario deberia hacerse<br>
+    antes de invertir un peso mas en marketing.
+  </p>
+
+  <!-- Hero SVG: mirror / reflection -->
+  <svg class="hero-visual" viewBox="0 0 380 190" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="mirrorGrad" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="rgba(201,168,76,0.2)"/>
+        <stop offset="100%" stop-color="rgba(201,168,76,0.02)"/>
+      </linearGradient>
+      <linearGradient id="reflGrad" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="rgba(224,74,31,0.1)"/>
+        <stop offset="100%" stop-color="rgba(224,74,31,0.02)"/>
+      </linearGradient>
+    </defs>
+
+    <!-- Left: business as-is (survive) -->
+    <rect x="20" y="20" width="140" height="130" rx="3" fill="url(#reflGrad)" stroke="rgba(224,74,31,0.25)" stroke-width="1.5"/>
+    <text x="90" y="42" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="8.5" fill="rgba(224,74,31,0.5)" letter-spacing="1.5">HOY</text>
+    <!-- person struggling -->
+    <text x="90" y="82" text-anchor="middle" font-size="28" fill="rgba(224,74,31,0.35)">&#128565;</text>
+    <!-- chaos lines -->
+    <line x1="40" y1="100" x2="75" y2="108" stroke="rgba(224,74,31,0.2)" stroke-width="1" stroke-dasharray="3,2"/>
+    <line x1="100" y1="96" x2="140" y2="104" stroke="rgba(224,74,31,0.2)" stroke-width="1" stroke-dasharray="3,2"/>
+    <text x="56" y="122" text-anchor="middle" font-size="10" fill="rgba(224,74,31,0.3)">&#128203;</text>
+    <text x="80" y="126" text-anchor="middle" font-size="10" fill="rgba(224,74,31,0.25)">&#128203;</text>
+    <text x="112" y="120" text-anchor="middle" font-size="10" fill="rgba(224,74,31,0.2)">&#128203;</text>
+    <text x="90" y="143" text-anchor="middle" font-family="Bebas Neue,sans-serif" font-size="11" fill="rgba(224,74,31,0.4)" letter-spacing="1">SOBREVIVIR</text>
+
+    <!-- Mirror frame center -->
+    <rect x="170" y="10" width="40" height="158" rx="2" fill="rgba(201,168,76,0.04)" stroke="rgba(201,168,76,0.2)" stroke-width="1"/>
+    <line x1="190" y1="10" x2="190" y2="168" stroke="rgba(201,168,76,0.35)" stroke-width="1.5"/>
+    <text x="190" y="183" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="7.5" fill="rgba(201,168,76,0.4)" letter-spacing="2">ESPEJO</text>
+    <!-- reflection shimmer -->
+    <line x1="183" y1="30" x2="183" y2="160" stroke="rgba(201,168,76,0.12)" stroke-width="3"/>
+
+    <!-- Right: potential (scale) -->
+    <rect x="220" y="20" width="140" height="130" rx="3" fill="url(#mirrorGrad)" stroke="rgba(201,168,76,0.25)" stroke-width="1.5"/>
+    <text x="290" y="42" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="8.5" fill="rgba(201,168,76,0.55)" letter-spacing="1.5">POTENCIAL</text>
+    <!-- person thriving -->
+    <text x="290" y="82" text-anchor="middle" font-size="28" fill="rgba(201,168,76,0.4)">&#128200;</text>
+    <!-- growth lines -->
+    <polyline points="238,118 255,108 272,112 292,96 310,100 330,86" fill="none" stroke="rgba(201,168,76,0.35)" stroke-width="1.5"/>
+    <circle cx="330" cy="86" r="3" fill="rgba(201,168,76,0.5)"/>
+    <text x="290" y="143" text-anchor="middle" font-family="Bebas Neue,sans-serif" font-size="11" fill="rgba(201,168,76,0.5)" letter-spacing="1">ESCALAR</text>
+
+    <!-- 10 question dots top -->
+    <text x="190" y="8" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="7" fill="rgba(201,168,76,0.4)" letter-spacing="2">10 PREGUNTAS</text>
+  </svg>
+
+  <div class="scroll-hint"><div class="line"></div>Empieza el diagnostico</div>
+</section>
+
+<!-- INTRO -->
+<section class="intro">
+  <div class="intro-big">Esto no es un test de conocimiento.<br>Es un <span class="ember">espejo.</span></div>
+  <p>Responde con honestidad. Nadie mas va a ver esto.</p>
+  <p>Y lo que encuentres te va a dar mas claridad sobre tu negocio que <strong>cualquier reporte de metricas.</strong></p>
+</section>
+
+<div class="divider"><div class="divider-line"></div><div class="divider-dot"></div><div class="divider-line"></div></div>
+
+<!-- QUESTIONS -->
+<section class="questions-section">
+  <div class="section-label">Las 10 preguntas</div>
+
+  <!-- Q1 -->
+  <div class="q-card">
+    <div class="q-num">
+      <div class="q-num-text">01</div>
+      <div class="q-num-icon">&#128202;</div>
+    </div>
+    <div class="q-body">
+      <div class="q-question">Sabes exactamente cuantos leads entraron a tu empresa el mes pasado, cuantos respondieron y cuantos cerraron?</div>
+      <div class="q-insight">Si la respuesta es no, estas tomando decisiones de inversion sin informacion real.</div>
+    </div>
+  </div>
+
+  <!-- Q2 -->
+  <div class="q-card">
+    <div class="q-num">
+      <div class="q-num-text">02</div>
+      <div class="q-num-icon">&#128269;</div>
+    </div>
+    <div class="q-body">
+      <div class="q-question">Puedes rastrear cada peso que inviertes en publicidad hasta la venta cerrada?</div>
+      <div class="q-insight">Si la respuesta es no, no sabes que esta funcionando. Y sigues pagando por todo.</div>
+    </div>
+  </div>
+
+  <!-- Q3 -->
+  <div class="q-card">
+    <div class="q-num">
+      <div class="q-num-text">03</div>
+      <div class="q-num-icon">&#128164;</div>
+    </div>
+    <div class="q-body">
+      <div class="q-question">Si tu equipo de ventas descansa un fin de semana, cuantas ventas se pierden?</div>
+      <div class="q-insight">Si la respuesta te incomoda, tu proceso de ventas depende de personas, no de un sistema.</div>
+    </div>
+  </div>
+
+  <!-- Q4 -->
+  <div class="q-card">
+    <div class="q-num">
+      <div class="q-num-text">04</div>
+      <div class="q-num-icon">&#9881;</div>
+    </div>
+    <div class="q-body">
+      <div class="q-question">Tu empresa puede generar ventas predecibles sin que tu estes encima?</div>
+      <div class="q-insight">Si la respuesta es no, construiste un negocio que no puede funcionar sin ti.</div>
+    </div>
+  </div>
+
+  <!-- Q5 — with stat -->
+  <div class="q-card">
+    <div class="q-num">
+      <div class="q-num-text">05</div>
+      <div class="q-num-icon">&#9201;</div>
+    </div>
+    <div class="q-body">
+      <div class="q-question">Cuanto tiempo tarda tu equipo en contactar a un lead despues de que llega?</div>
+      <div class="q-stat">+5 min = -80%</div>
+      <div class="q-insight">Si la respuesta es mas de 5 minutos, estas perdiendo entre el 60% y el 80% de probabilidad de cerrar esa venta.</div>
+    </div>
+  </div>
+
+  <!-- Q6 -->
+  <div class="q-card">
+    <div class="q-num">
+      <div class="q-num-text">06</div>
+      <div class="q-num-icon">&#127807;</div>
+    </div>
+    <div class="q-body">
+      <div class="q-question">Tienes un proceso de nutricion para los leads que no estan listos para comprar hoy?</div>
+      <div class="q-insight">Si la respuesta es no, estas descartando prospectos que podrian cerrar en 30, 60 o 90 dias.</div>
+    </div>
+  </div>
+
+  <!-- Q7 -->
+  <div class="q-card">
+    <div class="q-num">
+      <div class="q-num-text">07</div>
+      <div class="q-num-icon">&#128270;</div>
+    </div>
+    <div class="q-body">
+      <div class="q-question">Sabes exactamente en que punto del proceso se estan perdiendo tus ventas?</div>
+      <div class="q-insight">Si la respuesta es no, no puedes optimizar lo que no puedes ver.</div>
+    </div>
+  </div>
+
+  <!-- Q8 -->
+  <div class="q-card">
+    <div class="q-num">
+      <div class="q-num-text">08</div>
+      <div class="q-num-icon">&#127922;</div>
+    </div>
+    <div class="q-body">
+      <div class="q-question">Tu facturacion del mes pasado fue resultado de una estrategia o de la suerte del mes?</div>
+      <div class="q-insight">Si dudaste antes de responder, ya tienes la respuesta.</div>
+    </div>
+  </div>
+
+  <!-- Q9 -->
+  <div class="q-card">
+    <div class="q-num">
+      <div class="q-num-text">09</div>
+      <div class="q-num-icon">&#127919;</div>
+    </div>
+    <div class="q-body">
+      <div class="q-question">Tienes claridad sobre que tipo de cliente genera mas valor para tu empresa y estas atrayendo exactamente a ese perfil?</div>
+      <div class="q-insight">Si la respuesta es no, tu publicidad esta atrayendo a quien llega, no a quien convierte.</div>
+    </div>
+  </div>
+
+  <!-- Q10 — special -->
+  <div class="q-card last-q">
+    <div class="q-num">
+      <div class="q-num-text">10</div>
+      <div class="q-num-icon">&#8987;</div>
+    </div>
+    <div class="q-body">
+      <div class="q-question">Si tu negocio sigue exactamente igual en 24 meses, estara donde quieres estar?</div>
+      <div class="q-insight">Esta es la unica pregunta que realmente importa.</div>
+    </div>
+  </div>
+
+  <!-- Counter summary visual -->
+  <div class="counter-bar" id="counter-bar">
+    <div class="counter-inner">
+      <div class="counter-visual">
+        <svg viewBox="0 0 120 120" width="110" height="110" xmlns="http://www.w3.org/2000/svg">
+          <!-- outer ring -->
+          <circle cx="60" cy="60" r="52" fill="none" stroke="rgba(201,168,76,0.08)" stroke-width="1"/>
+          <circle cx="60" cy="60" r="52" fill="none" stroke="rgba(224,74,31,0.18)" stroke-width="1.5" stroke-dasharray="327" stroke-dashoffset="98" stroke-linecap="round" transform="rotate(-90 60 60)"/>
+          <!-- inner -->
+          <circle cx="60" cy="60" r="38" fill="rgba(224,74,31,0.05)" stroke="rgba(224,74,31,0.15)" stroke-width="1"/>
+          <!-- number -->
+          <text x="60" y="55" text-anchor="middle" font-family="Bebas Neue,sans-serif" font-size="30" fill="rgba(224,74,31,0.8)">+3</text>
+          <text x="60" y="70" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="8.5" fill="rgba(224,74,31,0.5)" letter-spacing="1">NO</text>
+          <!-- tick marks -->
+          <g stroke="rgba(201,168,76,0.2)" stroke-width="1">
+            <line x1="60" y1="8" x2="60" y2="16" transform="rotate(0 60 60)"/>
+            <line x1="60" y1="8" x2="60" y2="14" transform="rotate(36 60 60)"/>
+            <line x1="60" y1="8" x2="60" y2="14" transform="rotate(72 60 60)"/>
+            <line x1="60" y1="8" x2="60" y2="16" transform="rotate(108 60 60)"/>
+            <line x1="60" y1="8" x2="60" y2="14" transform="rotate(144 60 60)"/>
+            <line x1="60" y1="8" x2="60" y2="16" transform="rotate(180 60 60)"/>
+            <line x1="60" y1="8" x2="60" y2="14" transform="rotate(216 60 60)"/>
+            <line x1="60" y1="8" x2="60" y2="14" transform="rotate(252 60 60)"/>
+            <line x1="60" y1="8" x2="60" y2="16" transform="rotate(288 60 60)"/>
+            <line x1="60" y1="8" x2="60" y2="14" transform="rotate(324 60 60)"/>
+          </g>
+        </svg>
+      </div>
+      <div class="counter-text">
+        <div class="ct-label">Si respondiste NO a mas de 3 preguntas</div>
+        <div class="ct-main">
+          Tu empresa no tiene un problema de mercado ni de producto.<br>
+          Tiene un <em>problema de sistema.</em><br>
+          Y eso tiene solucion.
+        </div>
+      </div>
+    </div>
+  </div>
+
+</section>
+
+<!-- CIERRE -->
+<section class="close-section">
+  <div class="close-line"></div>
+  <div class="close-eyebrow">El diagnostico</div>
+  <h2 class="close-h">Escalar<br>o <span class="ember">sobrevivir.</span></h2>
+
+  <!-- Diagnosis breakdown -->
+  <div class="close-diagnosis">
+    <div class="cd-row">
+      <div class="cd-num ok">0–2</div>
+      <div class="cd-text">Respuestas NO. <strong style="color:var(--green)">Base solida.</strong> Tienes claridad, procesos y direccion. El foco ahora es escalar lo que ya funciona.</div>
+    </div>
+    <div class="cd-divider"></div>
+    <div class="cd-row">
+      <div class="cd-num" style="color:var(--gold);">3–5</div>
+      <div class="cd-text">Respuestas NO. <strong>Zona de riesgo silencioso.</strong> Tu negocio funciona, pero hay fugas que consumen ventas que ya pagaste para conseguir.</div>
+    </div>
+    <div class="cd-divider"></div>
+    <div class="cd-row">
+      <div class="cd-num">6+</div>
+      <div class="cd-text">Respuestas NO. <strong style="color:var(--ember)">Problema de sistema.</strong> No es el mercado. No es tu producto. Es lo que esta construido —o no construido— detras.</div>
+    </div>
+  </div>
+
+  <div class="close-body">
+    <p><strong>La diferencia entre escalar y sobrevivir no es el presupuesto.</strong></p>
+    <p>Es lo que esta construido detras.</p>
+  </div>
+
+  <!-- drain SVG reused concept: survive vs scale -->
+  <svg style="width:min(480px,90vw);margin:52px auto;display:block;" viewBox="0 0 480 100" xmlns="http://www.w3.org/2000/svg">
+    <!-- survive side -->
+    <rect x="8" y="28" width="96" height="34" rx="2" fill="rgba(224,74,31,0.06)" stroke="rgba(224,74,31,0.2)" stroke-width="1"/>
+    <text x="56" y="47" text-anchor="middle" font-family="Bebas Neue,sans-serif" font-size="11" fill="rgba(224,74,31,0.5)" letter-spacing="1">SIN SISTEMA</text>
+    <text x="56" y="58" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="7.5" fill="rgba(224,74,31,0.3)">sobrevivir</text>
+    <!-- arrow survive -->
+    <line x1="106" y1="45" x2="158" y2="45" stroke="rgba(224,74,31,0.25)" stroke-width="1.5" stroke-dasharray="4,3"/>
+    <polygon points="154,41 162,45 154,49" fill="rgba(224,74,31,0.25)"/>
+    <!-- results survive -->
+    <text x="188" y="30" text-anchor="middle" font-size="11" fill="rgba(224,74,31,0.4)">&#128565;</text>
+    <text x="188" y="46" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="8.5" fill="rgba(224,74,31,0.4)">Depende de ti</text>
+    <text x="188" y="57" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="8" fill="rgba(224,74,31,0.28)">sube y baja</text>
+
+    <!-- VS divider -->
+    <line x1="230" y1="15" x2="230" y2="85" stroke="rgba(201,168,76,0.12)" stroke-width="1"/>
+    <text x="230" y="54" text-anchor="middle" font-family="Bebas Neue,sans-serif" font-size="11" fill="rgba(201,168,76,0.3)">VS</text>
+
+    <!-- scale side -->
+    <rect x="260" y="28" width="96" height="34" rx="2" fill="rgba(201,168,76,0.08)" stroke="rgba(201,168,76,0.25)" stroke-width="1"/>
+    <text x="308" y="47" text-anchor="middle" font-family="Bebas Neue,sans-serif" font-size="11" fill="rgba(201,168,76,0.6)" letter-spacing="1">CON SISTEMA</text>
+    <text x="308" y="58" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="7.5" fill="rgba(201,168,76,0.35)">escalar</text>
+    <!-- arrow scale -->
+    <line x1="358" y1="45" x2="408" y2="45" stroke="rgba(201,168,76,0.35)" stroke-width="1.5"/>
+    <polygon points="404,41 412,45 404,49" fill="rgba(201,168,76,0.4)"/>
+    <!-- results scale -->
+    <text x="438" y="30" text-anchor="middle" font-size="11" fill="rgba(201,168,76,0.5)">&#128200;</text>
+    <text x="438" y="46" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="8.5" fill="rgba(201,168,76,0.5)">Predecible</text>
+    <text x="438" y="57" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="8" fill="rgba(201,168,76,0.3)">sin ti encima</text>
+  </svg>
+
+  <div class="impact-quote">
+    "No es el mercado. No es tu producto.<br>
+    Es <em>lo que esta construido detras.</em>"
+  </div>
+
+  <div class="final-line">
+    La diferencia entre donde estas<br>
+    y donde quieres estar<br>
+    es un <span>problema de sistema.</span>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <svg width="34" height="34" viewBox="0 0 34 34" xmlns="http://www.w3.org/2000/svg" style="display:block;margin:0 auto 14px;">
+    <polygon points="17,3 31,27 3,27" fill="none" stroke="rgba(201,168,76,0.35)" stroke-width="1.5"/>
+    <polygon points="17,9 26,25 8,25" fill="rgba(201,168,76,0.05)"/>
+  </svg>
+  <p>Sistema Integral de Marketing &nbsp;·&nbsp; Especializado en Recuperacion de Ventas</p>
+</footer>
+
+<script>
+  // Scroll reveal for question cards and counter bar
+  const cards = document.querySelectorAll('.q-card, .counter-bar');
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.1 });
+  cards.forEach(c => obs.observe(c));
+</script>
+</body>
+</html>
